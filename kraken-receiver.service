@@ -1,0 +1,26 @@
+# KRAKEN ROV - starts rov_receiver.py when the Pi boots, and again if it ever stops.
+# Change the 3 lines marked <- if your user name or folder is different, then:
+#   sudo cp kraken-receiver.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now kraken-receiver
+# See the receiver's screen:  journalctl -u kraken-receiver -f
+# Stop it (to run by hand):   sudo systemctl stop kraken-receiver
+
+[Unit]
+Description=Kraken ROV receiver
+After=network.target
+# 0 = never give up restarting
+StartLimitIntervalSec=0
+
+[Service]
+# <- Pi user name
+User=pi
+# <- folder of rov_receiver.py
+WorkingDirectory=/home/pi/kraken
+# <- same folder. -u = show the prints at once
+ExecStart=/usr/bin/python3 -u /home/pi/kraken/rov_receiver.py
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
